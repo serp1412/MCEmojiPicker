@@ -50,10 +50,13 @@ public enum MCEmojiCategoryType: Int, CaseIterable, Codable {
     case objects
     case symbols
     case flags
+    case preset
 
     /// A constant key for accessing name localization resources for each category.
     public var localizeKey: String {
         switch self {
+        case .preset:
+            return "preset"
         case .frequentlyUsed:
             return "frequentlyUsed"
         case .people:

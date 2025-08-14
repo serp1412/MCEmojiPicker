@@ -56,11 +56,12 @@ final class MCUnicodeManager: MCUnicodeManagerProtocol {
     
     /// Returns all emojis available for the current device's iOS version.
     func getEmojisForCurrentIOSVersion() -> [MCEmojiCategory] {
-        let frequentlyUsedEmojis: MCEmojiCategory = .init(
-            type: .frequentlyUsed,
-            emojis: getFrequentlyUsedEmojis()
-        )
-        return [frequentlyUsedEmojis] + Self.defaultEmojis
+//        let frequentlyUsedEmojis: MCEmojiCategory = .init(
+//            type: .frequentlyUsed,
+//            emojis: getFrequentlyUsedEmojis()
+//        )
+//        return [frequentlyUsedEmojis] + Self.defaultEmojis
+        return Self.defaultEmojis
     }
     
     // MARK: - Private Methods
