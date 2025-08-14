@@ -44,6 +44,8 @@ protocol MCEmojiPickerViewModelProtocol {
     func sectionHeaderName(for section: Int) -> String
     /// Updates the emoji skin tone and returns the updated `MCEmoji`.
     func updateEmojiSkinTone(_ skinToneRawValue: Int, in indexPath: IndexPath) -> MCEmoji
+    /// Insert preset emojis to be displayed as the first emoji section
+    func addPresetCategory(_ preset: PresetCategory)
 }
 
 /// View model which using in `MCEmojiPickerViewController`.
@@ -75,6 +77,19 @@ final class MCEmojiPickerViewModel: MCEmojiPickerViewModelProtocol {
     
     // MARK: - Public Methods
     
+    public func addPresetCategory(_ preset: PresetCategory) {
+        let mcEmojis = preset.emojis.map { emoji in
+            return MCEmoji(
+                emojiKeys: emoji.emojiKeys,
+                isSkinToneSupport: false,
+                searchKey: "preset",
+                version: 1.0
+            )
+        }
+        let category = MCEmojiCategory.init(type: .preset, emojis: mcEmojis)
+        allEmojiCategories.insert(category, at: 0)
+    }
+    
     public func clearSelectedEmoji() {
         selectedEmoji.value = nil
     }
@@ -100,5 +115,13 @@ final class MCEmojiPickerViewModel: MCEmojiPickerViewModelProtocol {
         let allCategoriesIndex: Int = allEmojiCategories.firstIndex { $0.type == categoryType } ?? 0
         allEmojiCategories[allCategoriesIndex].emojis[indexPath.row].set(skinToneRawValue: skinToneRawValue)
         return allEmojiCategories[allCategoriesIndex].emojis[indexPath.row]
+    }
+}
+
+private extension String {
+    /// Returns the Unicode scalar code points for this string.
+    /// Works for single-emoji sequences (ZWJ, skin tones, VS16, flags, keycaps, etc.).
+    var emojiKeys: [Int] {
+        unicodeScalars.map { Int($0.value) }
     }
 }

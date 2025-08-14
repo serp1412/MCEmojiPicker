@@ -22,6 +22,18 @@
 
 import UIKit
 
+public struct PresetCategory {
+    public let emojis: [String]
+    public let title: String
+    public let icon: UIImage?
+
+    public init(emojis: [String], title: String, icon: UIImage? = nil) {
+        self.emojis = emojis
+        self.title = title
+        self.icon = icon
+    }
+}
+
 public protocol MCEmojiPickerDelegate: AnyObject {
     func didGetEmoji(emoji: String)
 }
@@ -97,10 +109,13 @@ public final class MCEmojiPickerViewController: UIViewController {
     
     // MARK: - Initializers
     
-    public init() {
+    public init(with preset: PresetCategory? = nil) {
         super.init(nibName: nil, bundle: nil)
         setupPopoverPresentationStyle()
         setupDelegates()
+        if let preset {
+            viewModel.addPresetCategory(preset)
+        }
         bindViewModel()
     }
     

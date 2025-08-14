@@ -119,6 +119,8 @@ extension MCEmojiCategoryIconView {
             )
         )
         switch type {
+        case .preset:
+            CategoryIconsDrawKit.drawFrequentlyUsedCategory(frame: rect, tintColor: currentIconTintColor)
         case .frequentlyUsed:
             CategoryIconsDrawKit.drawFrequentlyUsedCategory(frame: rect, tintColor: currentIconTintColor)
         case .people:
